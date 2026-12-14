@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block heading_action %}<a class="btn btn-primary" href="{{url_for('web.page',page='upload')}}"><i class="bi bi-plus-lg me-2"></i>Add documents</a>{% endblock %}
+{% block content %}
+<div class="welcome-panel"><div><span class="welcome-kicker">YOUR RESEARCH, CONNECTED</span><h2>Turn documents into discoveries.</h2><p>Upload your sources, explore evidence and build better research with AI.</p><a class="btn btn-light mt-2" href="{{url_for('web.page',page='chat')}}">Start researching <i class="bi bi-arrow-up-right ms-1"></i></a></div><div class="welcome-art"><i class="bi bi-journal-richtext"></i><span></span><b></b></div></div>
+<div class="row g-3 mt-1">
+{% for label,value,ico in [('Research documents',total_docs,'files'),('AI conversations',total_chats,'chat-dots'),('Reports generated',total_reports,'file-earmark-check'),('Key findings',total_findings,'lightbulb')] %}
+<div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-{{ico}}"></i></div><div class="stat-number">{{value}}</div><div class="stat-label">{{label}}</div></div></div>{% endfor %}
+</div>
+<div class="row g-3 mt-1"><div class="col-lg-7"><div class="panel h-100"><div class="panel-head"><div><h3>Recent documents</h3><p>Your latest uploaded research sources</p></div><a href="{{url_for('web.page',page='documents')}}">View library <i class="bi bi-arrow-right"></i></a></div>
+{% if documents %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Document</th><th>Pages</th><th>Status</th></tr></thead><tbody>{% for d in documents[:5] %}<tr><td><i class="bi bi-file-earmark-pdf text-teal me-2"></i>{{d.name}}</td><td>{{d.pages}}</td><td><span class="soft-badge">{{d.status}}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-folder2-open"></i><h4>Your library is ready</h4><p>Upload a research paper to start exploring.</p><a class="btn btn-primary btn-sm" href="{{url_for('web.page',page='upload')}}">Upload first document</a></div>{% endif %}</div></div>
+<div class="col-lg-5"><div class="panel h-100"><div class="panel-head"><div><h3>Quick research</h3><p>Jump into a focused workflow</p></div></div><div class="quick-list">
+<a href="{{url_for('web.page',page='search')}}"><span class="quick-icon"><i class="bi bi-search"></i></span><span><b>Search your sources</b><small>Find relevant passages by meaning</small></span><i class="bi bi-arrow-up-right"></i></a>
+<a href="{{url_for('web.page',page='summaries')}}"><span class="quick-icon"><i class="bi bi-file-text"></i></span><span><b>Summarize research</b><small>Turn long papers into clear notes</small></span><i class="bi bi-arrow-up-right"></i></a>
+<a href="{{url_for('web.page',page='comparison')}}"><span class="quick-icon"><i class="bi bi-files"></i></span><span><b>Compare documents</b><small>Discover similarities and differences</small></span><i class="bi bi-arrow-up-right"></i></a>
+<a href="{{url_for('web.page',page='actions')}}"><span class="quick-icon"><i class="bi bi-diagram-3"></i></span><span><b>Run AI actions</b><small>Generate questions, outlines and gaps</small></span><i class="bi bi-arrow-up-right"></i></a>
+</div></div></div></div>
+{% endblock %}

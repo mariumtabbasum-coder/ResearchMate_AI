@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="panel"><div class="panel-head"><div><h3>Your conversations</h3><p>Open or delete a conversation.</p></div></div>
+<div class="chat-history-list" id="chatHistoryList">{% for chat in chats %}<article class="chat-history-row" id="chat-{{chat.id}}"><b class="chat-history-title">{{chat.title}}</b><div class="chat-history-actions"><button class="btn btn-sm btn-outline-primary open-chat-btn" type="button" data-chat-id="{{chat.id}}">Open</button><button class="btn btn-sm btn-outline-secondary delete-chat-btn" type="button" data-chat-id="{{chat.id}}">Delete</button></div></article>{% else %}<div class="empty-state" id="emptyChatHistory"><i class="bi bi-clock-history"></i><h4>No conversations yet</h4><p>Start a chat and it will appear here by its conversation name.</p><a class="btn btn-primary btn-sm" href="{{url_for('web.page',page='chat')}}">Start a chat</a></div>{% endfor %}</div></div>
+{% endblock %}

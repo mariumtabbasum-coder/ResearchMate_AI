@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="row g-3"><div class="col-lg-4"><div class="panel"><h3>Research tools</h3><p class="muted">Choose an action to run on your uploaded source material.</p><div class="tool-list">
+<button onclick="runAction('outline','Create a detailed research outline based on the uploaded sources.')" class="tool-button"><i class="bi bi-list-nested"></i><span><b>Research outline</b><small>Build a structured outline</small></span><i class="bi bi-arrow-right"></i></button>
+<button onclick="runAction('questions','Generate research questions based on the uploaded sources.')" class="tool-button"><i class="bi bi-question-circle"></i><span><b>Generate questions</b><small>Create research questions</small></span><i class="bi bi-arrow-right"></i></button>
+<button onclick="runAction('gaps','Identify potential research gaps in the uploaded sources.')" class="tool-button"><i class="bi bi-diagram-2"></i><span><b>Find research gaps</b><small>Identify unexplored areas</small></span><i class="bi bi-arrow-right"></i></button>
+<button onclick="runAction('summary','Create an executive summary of all uploaded sources.')" class="tool-button"><i class="bi bi-file-text"></i><span><b>Executive summary</b><small>Condense the source material</small></span><i class="bi bi-arrow-right"></i></button>
+</div></div></div><div class="col-lg-8"><div class="panel"><h3>Action output</h3><p class="muted">AI-generated results will appear here.</p><div id="actionOutput" class="output-area">Select a tool to begin.</div></div></div></div>
+{% endblock %}

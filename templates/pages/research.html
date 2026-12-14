@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="panel"><div class="panel-head"><div><h3>Research collections</h3><p>Group documents by topic, project or study.</p></div><span class="soft-badge">Local workspace</span></div>
+<div class="empty-state"><i class="bi bi-collection"></i><h4>Start a research collection</h4><p>Collections are part of the next workspace iteration. For now, your uploaded sources are available in Document Library.</p><a class="btn btn-primary btn-sm" href="{{url_for('web.page',page='documents')}}">Open document library</a></div></div>
+{% endblock %}

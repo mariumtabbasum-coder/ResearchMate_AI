@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<div class="panel"><div class="panel-head"><div><h3>Compare research sources</h3><p>Review shared themes, contrasting conclusions and research limitations.</p></div></div><label class="form-label">Comparison instruction</label><textarea id="comparisonInstruction" class="form-control mb-3" rows="3">Compare the research papers. Identify common findings, differences in methodology, conflicting conclusions and research gaps.</textarea><button class="btn btn-primary" onclick="runAction('compare',document.getElementById('comparisonInstruction').value)">Compare documents</button><div id="actionOutput" class="output-area mt-3">Your comparison will appear here.</div></div>
+{% endblock %}

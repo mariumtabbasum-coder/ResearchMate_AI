@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="panel mb-3"><div class="panel-head"><div><h3>Extract key findings</h3><p>Identify evidence, outcomes, limitations and open questions.</p></div><button class="btn btn-primary" onclick="runAction('findings','Extract the most important findings from all uploaded documents.')">Extract findings</button></div><div id="actionOutput" class="output-area">Findings will appear here with source details where available.</div></div>
+<div class="panel"><div class="panel-head"><div><h3>Saved key findings</h3><p>Findings are saved here and counted in Research Insights.</p></div></div><div id="savedFindingsList" class="result-list">
+{% for finding in findings %}<article class="result-card"><div class="result-meta">{{finding.source or 'Key Findings'}} · {{finding.created_at[:16]}}{% if finding.mode == 'local_fallback' %} · Local source excerpts{% endif %}</div><b>{{finding.title}}</b><div class="saved-markdown" data-render-markdown>{{finding.content}}</div></article>{% else %}<div class="empty-state compact" id="noSavedFindings"><i class="bi bi-lightbulb"></i><p>Generated findings will appear here after extraction.</p></div>{% endfor %}
+</div></div>
+{% endblock %}
